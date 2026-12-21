@@ -6,12 +6,14 @@ package il.ac.tau.cs.software1.polynomial;
 public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
 		// TODO (Question 1): implement
+		coefficients = new double[]{0.0};
 	}
 
 	/*
@@ -23,6 +25,7 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		// TODO (Question 1): implement
+		this.coefficients = coefficients.clone();
 	}
 
 	/*
@@ -31,6 +34,13 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		// TODO (Question 1): implement
+		int i = coefficients.length-1;
+		while (i >= 0) {
+			if (coefficients[i] != 0.0) {
+				return i;
+			}
+			i -= 1;
+		}
 		return 0;
 	}
 
@@ -42,6 +52,9 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		// TODO (Question 1): implement
+		if (coefficients.length > n) {
+			return coefficients[n];
+		}
 		return 0.0;
 	}
 
