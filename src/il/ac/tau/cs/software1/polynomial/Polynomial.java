@@ -66,6 +66,17 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if(coefficients.length > n){
+			coefficients[n] = c;
+		}
+		else {
+			double[] newArray = new double[n+1];
+			for (int i = 0; i < coefficients.length; i++) {
+				newArray[i] = coefficients[i];
+			}
+			newArray[n] = c;
+			coefficients = newArray;
+		}
 	}
 
 	/*
@@ -74,9 +85,14 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+	int new_length = Math.max(this.getDegree(), polynomial.getDegree());
+    double[] newArray = new double[new_length + 1];
+    for (int i = 0; i < newArray.length; i++) {
+        newArray[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+    }
+    return new Polynomial(newArray);
 	}
+	
 
 	/*
 	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
@@ -84,16 +100,22 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newArray = new double[coefficients.length];
+		for (int i = 0; i < coefficients.length; i++) {
+				newArray[i] = a*coefficients[i];
+			}
+		return new Polynomial(newArray);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double total_sum = 0.0;
+    	for (int i = 0; i < this.getDegree() + 1; i++) {
+			total_sum += getCoefficient(i) * Math.pow(x, i);
+    	}
+   		return total_sum;
 	}
 
 	/*
@@ -104,9 +126,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
-	}
+	if (this.getDegree() == 0) {
+        return new Polynomial();
+    }
+    double[] newArray = new double[this.getDegree()];
+    for (int i = 0; i < newArray.length; i++) {
+        newArray[i] = (i + 1) * this.getCoefficient(i + 1);
+    }
+    return new Polynomial(newArray);
+}
 
 	/*
 	 * Returns true if and only if x is an extremum point (a local minimum or a local maximum)
@@ -115,6 +143,11 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
-	}
+	Polynomial firstDerivative = this.getFirstDerivation();
+    Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+    return firstDerivative.computePolynomial(x) == 0.0
+            && secondDerivative.computePolynomial(x) != 0.0;
+		}
 }
+	
+
