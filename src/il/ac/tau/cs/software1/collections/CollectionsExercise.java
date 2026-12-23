@@ -39,6 +39,7 @@ public class CollectionsExercise {
 		result.put(character, max);
 		}
 	}
+	return result;
 }
 
 	/*
