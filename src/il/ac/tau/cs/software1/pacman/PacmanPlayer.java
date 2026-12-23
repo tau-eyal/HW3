@@ -50,12 +50,12 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			// TODO (Question 12): look the InventoryComponent up, instead of using the field
-			InventoryComponent inventory = getComponent(InventoryComponent.class);
+			InventoryComponent inventoryComponent = getComponent(InventoryComponent.class);
 
 			// Collect the bonus only if we can still carry it
-			if (inventory.getTotalWeight() + bonus.getWeight() <= inventoryComponent.getMaxWeight()) {
+			if (inventoryComponent.getInventory().getTotalWeight() + bonus.getWeight() <= inventoryComponent.getMaxWeight()) {
 				bonus.getTransformComponent().position = inventoryComponent.getInventoryPosition().copy();
-				inventory.collect(bonus);
+				inventoryComponent.getInventory().collect(bonus);
 				addScore(bonus.bonusScore);
 			}
 		}
