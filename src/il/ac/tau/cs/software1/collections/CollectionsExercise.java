@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,8 +13,33 @@ public class CollectionsExercise {
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		// TODO: implement
-		return null;
+		Map<Character, Map<String, Integer>> counter = new HashMap<>();
+		Map<Character, Integer> result = new HashMap<>();	
+
+		for (Map<Character, Set<String>> dictionary : mapsList) {
+    		for (Character character : dictionary.keySet()) {
+				Map<String, Integer> innerMap = counter.get(character);
+
+				if (innerMap == null) {
+					innerMap = new HashMap<>();
+					counter.put(character, innerMap);
+				}
+        		for (String string : dictionary.get(character)) {
+					int count = innerMap.getOrDefault(string, 0);
+					innerMap.put(string, count + 1);
+        		}
+			}
+		}
+		for (Character character : counter.keySet()) {
+			int max = 0;
+			for (Integer count : counter.get(character).values()) {
+			if (max < count) {
+				max = count;
+			}
+		result.put(character, max);
+		}
 	}
+}
 
 	/*
 	 * @pre: p is a prime number
